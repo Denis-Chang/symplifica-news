@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Resumen de noticias</title>
+</head>
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #222;">
+<h1 style="font-size: 1.25rem;">Resumen de tendencias (entretenimiento)</h1>
+<section>
+    <h2 style="font-size: 1rem;">Resumen generado</h2>
+    <div th:text="${summaryText}" style="white-space: pre-wrap;"></div>
+</section>
+<section style="margin-top: 1.5rem;">
+    <h2 style="font-size: 1rem;">Titulares considerados</h2>
+    <ul>
+        <li th:each="t : ${titles}" th:text="${t}">titular</li>
+    </ul>
+</section>
+</body>
+</html>
