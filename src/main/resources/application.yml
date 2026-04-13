@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: symplifica-news
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/symplifica}
+    username: ${DATABASE_USER:symplifica}
+    password: ${DATABASE_PASSWORD:symplifica}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:false}
+          starttls:
+            enable: ${MAIL_STARTTLS:false}
+
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      model-name: ${OLLAMA_MODEL:llama3.2}
+      temperature: 0.2
+      timeout: 120s
+
+news:
+  rss:
+    url: http://portafolio.co/rss/tendencias/entretenimiento.xml
+  mail:
+    from: ${NEWS_MAIL_FROM:digest@symplifica.local}
+    subject-prefix: ${NEWS_MAIL_SUBJECT_PREFIX:Resumen noticias — }
+    recipients:
+      - ${NEWS_MAIL_TO:destinatario@example.com}
+
+org:
+  jobrunr:
+    dashboard:
+      enabled: true
+      port: ${JOBRUNR_DASHBOARD_PORT:8000}
+    background-job-server:
+      enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
